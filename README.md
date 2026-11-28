@@ -1,6 +1,6 @@
 # Third-Person Shooter for UT2004
 
-Third-Person Shooter is a standalone Unreal Tournament 2004 mutator that adds an over-the-shoulder camera and aligns shots with its crosshair. It works with stock game modes and does not require UTComp. Built with the Windows UT2004 3374 toolchain.
+Third-Person Shooter is an Unreal Tournament 2004 mutator that adds an over-the-shoulder camera, aligns shots with its crosshair, and improves the weapon models and animations you see in your character's hands.
 
 ![Over-the-shoulder gameplay in UT2004](Preview/TPS_1.png)
 
@@ -11,11 +11,11 @@ Third-Person Shooter is a standalone Unreal Tournament 2004 mutator that adds an
 - **Adjusted weapon grips.** Each weapon has its own positioning in the character's hands.
 - **Restored Link Gun color shader.** The weapon changes color when linking in team modes.
 - **Classic Model support.** The Shock Rifle, Link Gun and Assault Rifle use the classic model on your own character when enabled in the weapon settings. Other players appear with the standard models on your screen.
-- **Updated Lightning Gun models.** The third-person weapon and pickup models come from **Fixed UT2004 Weapons v1.0** by Xelus327.
+- **Fixed Lightning Gun models.** The third-person weapon and pickup models come from **Fixed UT2004 Weapons v1.0** by Xelus327.
 
 ## Install
 
-1. Extract `ThirdPersonShooter-v0.1.0.zip` into your UT2004 installation. The `.u` and `.ucl` files should end up in the game's `System` directory.
+1. Extract `ThirdPersonShooter-1.0.zip` into your UT2004 installation. The `.u` and `.ucl` files should end up in the game's `System` directory.
 2. Start an Instant Action match and add **Third-Person Shooter** to the mutator list.
 3. Press **F4** during play to cycle the three camera distances. If F4 has been rebound, use the `ToggleBehindView` console command or bind it to a key.
 
