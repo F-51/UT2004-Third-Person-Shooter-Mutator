@@ -11,7 +11,7 @@ Third-Person Shooter is an Unreal Tournament 2004 mutator that adds an over-the-
 - **Adjusted weapon grips.** Each weapon has its own positioning in the character's hands.
 - **Restored Link Gun color shader.** The weapon changes color when linking in team modes.
 - **Classic Model support.** The Shock Rifle, Link Gun and Assault Rifle use the classic model on your own character when enabled in the weapon settings. Other players appear with the standard models on your screen.
-- **Fixed Lightning Gun models.** The third-person weapon and pickup models come from **Fixed UT2004 Weapons v1.0** by Xelus327, which fixes the scope's geometry and texture.
+- **Fixed Lightning Gun models.** The third-person weapon and pickup models come from **Fixed UT2004 Weapons v1.0** by Xelus327, which fixes the weapon's geometry and the scope texture.
 
 ## Install
 
