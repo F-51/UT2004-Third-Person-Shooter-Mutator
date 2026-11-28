@@ -22,16 +22,16 @@ static function bool Prepare(ProjectileFire Fire, out vector Start, out rotator 
     if (PC == None || !PC.GetProjectileCamera(Camera, CameraAim))
         return false;
 
-    Along = vector(CameraAim);
-    if (Along.Z <= -0.95 && (AssaultGrenade(Fire) != None || ONSGrenadeFire(Fire) != None))
+    if (AssaultGrenade(Fire) != None || ONSGrenadeFire(Fire) != None)
     {
-        // Near straight down, keep the normal spawn point and give the floor a vertical impact.
+        // Keep the muzzle offset, but never steer a grenade sideways to meet the camera ray.
+        Start = GrenadeMuzzleStart(Fire, PC, Start);
         Direction = CameraAim;
-        Direction.Pitch = 49152;
         Direction.Roll = 0;
         return false;
     }
 
+    Along = vector(CameraAim);
     Eye = Fire.Instigator.Location + Fire.Instigator.EyePosition();
     if (bPreview)
         GetAxes(PreviewEyeAim, X, Y, Z);
@@ -96,6 +96,32 @@ static function bool Prepare(ProjectileFire Fire, out vector Start, out rotator 
     Start = AdjustedStart;
     Direction = ShotAim;
     return true;
+}
+
+static function vector GrenadeMuzzleStart(ProjectileFire Fire, SV_Player PC, vector StockStart)
+{
+    local Pawn Shooter;
+    local xWeaponAttachment Attachment;
+    local vector Eye, Tip, Hit, HitNormal;
+
+    Shooter = Fire.Instigator;
+    if (!PC.HiddenShoulderMuzzle(Shooter, Tip))
+    {
+        Attachment = xWeaponAttachment(Fire.Weapon.ThirdPersonActor);
+        if (Attachment == None || Attachment.Base != Shooter || Attachment.Mesh == None)
+            return StockStart;
+
+        Attachment.BoneRefresh();
+        Tip = Attachment.GetTipLocation();
+        if (VSize(Tip - Attachment.Location) <= 1.0)
+            return StockStart;
+    }
+
+    Eye = Shooter.Location + Shooter.EyePosition();
+    if (Tip.Z < StockStart.Z - 12.0 || VSize(Tip - StockStart) > 80.0
+        || Shooter.Trace(Hit, HitNormal, Tip, Eye, true, vect(2,2,2)) != None)
+        return StockStart;
+    return Tip;
 }
 
 static function Show(ProjectileFire Fire, Projectile Shot, vector Muzzle)
