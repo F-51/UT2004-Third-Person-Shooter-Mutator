@@ -16,7 +16,7 @@ Third-Person Shooter is an Unreal Tournament 2004 mutator that adds an over-the-
 
 ## Install
 
-1. Extract `ThirdPersonShooter-1.0.zip` into your UT2004 installation. The `.u` and `.ucl` files should end up in the game's `System` directory.
+1. Extract `ThirdPersonShooter-1.1.zip` into your UT2004 installation. The `.u` and `.ucl` files should end up in the game's `System` directory.
 2. Start an Instant Action match and add **Third-Person Shooter** to the mutator list.
 3. Press **F4** during play to cycle the three camera distances. If F4 has been rebound, use the `ToggleBehindView` console command or bind it to a key.
 
@@ -29,13 +29,15 @@ Third-Person Shooter is an Unreal Tournament 2004 mutator that adds an over-the-
 
 ## Dedicated server
 
-Install the same package in the server's `System` directory. Add `?Mutator=ThirdPersonShooter.SV_Mutator` to the map URL.
+Install the same package in the server's `System` directory. Add `?Mutator=ThirdPersonShooter.TPS_Mutator` to the map URL.
 
 ```bat
-UCC.exe server "DM-Rankin?game=XGame.xDeathMatch?Mutator=ThirdPersonShooter.SV_Mutator"
+UCC.exe server "DM-Rankin?game=XGame.xDeathMatch?Mutator=ThirdPersonShooter.TPS_Mutator"
 ```
 
-Use the same release on client and server. Server settings are stored in `System/ShoulderView.ini` under `[ThirdPersonShooter.SV_Mutator]`.
+Use the same release on client and server. Server settings are stored in `System/ThirdPersonShooter.ini` under `[ThirdPersonShooter.TPS_Mutator]`.
+
+If you customized your version 1.0 settings, copy their values from `[ThirdPersonShooter.SV_Mutator]` in `System/ShoulderView.ini` to the new section. Existing map URLs that still use `SV_Mutator` continue to load the legacy entry and its old settings.
 
 ## Build from source
 

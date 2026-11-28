@@ -914,7 +914,7 @@ function UpdateSniperZoomSound()
     }
 }
 
-exec function SVCameraLog(optional float Seconds)
+exec function TPSCameraLog(optional float Seconds)
 {
     if (Seconds == 0.0)
         Seconds = 6.0;
@@ -924,7 +924,7 @@ exec function SVCameraLog(optional float Seconds)
     ClientMessage("TPS camera log " $ Seconds $ " s (SV_CAM)");
 }
 
-exec function SVPoseLog(optional float Seconds)
+exec function TPSPoseLog(optional float Seconds)
 {
     if (Seconds == 0.0)
         Seconds = 6.0;
@@ -1102,7 +1102,7 @@ simulated function RefreshShoulderAim()
     // Super faced the pawn along the view. Convergence only affects the shot.
 }
 
-exec function SVSetShoulderObstructionAlpha(int Alpha)
+exec function TPSSetShoulderObstructionAlpha(int Alpha)
 {
     ShoulderObstructionAlpha = Clamp(Alpha, 0, 255);
     ClientMessage("Shoulder obstruction alpha: " $ ShoulderObstructionAlpha $ " / 255");
@@ -1227,7 +1227,7 @@ simulated function rotator AimAtShoulderPoint(vector Start, vector AimPoint, rot
         return ViewAim;
     return rotator(AimPoint - Start);
 }
-exec function SVSetShoulderDistance(float Distance)
+exec function TPSSetShoulderDistance(float Distance)
 {
     if (Distance < 0.0)
     {
@@ -1243,7 +1243,7 @@ exec function SVSetShoulderDistance(float Distance)
     SVShoulderCamInfo();
 }
 
-exec function SVSetShoulderSide(float Side)
+exec function TPSSetShoulderSide(float Side)
 {
     ShoulderSide = FClamp(Side, -50.0, 50.0);
     default.ShoulderSide = ShoulderSide;
@@ -1254,7 +1254,7 @@ exec function SVSetShoulderSide(float Side)
     SVShoulderCamInfo();
 }
 
-exec function SVShoulderCamInfo()
+exec function TPSShoulderCamInfo()
 {
     ClientMessage("Shoulder camera: " $ CurrentShoulderDistance() @ ShoulderSide
         $ " (distance, side)");
@@ -1370,6 +1370,37 @@ state PlayerWalking
         aForward = Forward;
         aStrafe = Strafe;
     }
+}
+
+// Keep the console bindings used by version 1.0.
+exec function SVCameraLog(optional float Seconds)
+{
+    TPSCameraLog(Seconds);
+}
+
+exec function SVPoseLog(optional float Seconds)
+{
+    TPSPoseLog(Seconds);
+}
+
+exec function SVSetShoulderObstructionAlpha(int Alpha)
+{
+    TPSSetShoulderObstructionAlpha(Alpha);
+}
+
+exec function SVSetShoulderDistance(float Distance)
+{
+    TPSSetShoulderDistance(Distance);
+}
+
+exec function SVSetShoulderSide(float Side)
+{
+    TPSSetShoulderSide(Side);
+}
+
+exec function SVShoulderCamInfo()
+{
+    TPSShoulderCamInfo();
 }
 
 defaultproperties
