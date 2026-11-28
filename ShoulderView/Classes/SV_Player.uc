@@ -24,7 +24,8 @@ const ShoulderTorsoPitchRange = 1.35;
 const ShoulderTorsoExtensionStart = 0.65;
 var transient byte ShoulderObstructionAlpha;
 var bool bShowShoulderObstruction;
-var transient bool bManualShoulderDistance;
+var transient bool bManualShoulderDistance, bManualShoulderSide;
+var transient float ManualShoulderDistance, ManualShoulderSide;
 var transient float ShoulderPreset, DistanceFrom, DistanceStart, DistanceDuration;
 var transient int ShoulderCycleRequest;
 var bool bServerAllowsBehindView, bDisableFirstPersonView;
@@ -221,6 +222,7 @@ simulated function ApplyShoulderPreset(float Distance, bool bBlend)
 {
     DistanceFrom = CurrentShoulderDistance();
     bManualShoulderDistance = false;
+    bManualShoulderSide = false;
     DistanceStart = Level.TimeSeconds;
     DistanceDuration = 0.0;
     if (bBlend && Distance > 0.0)
@@ -232,12 +234,21 @@ simulated function float CurrentShoulderDistance()
 {
     local float Alpha;
 
-    if (bManualShoulderDistance || ShoulderPreset == 0.0)
+    if (bManualShoulderDistance)
+        return ManualShoulderDistance;
+    if (ShoulderPreset == 0.0)
         return ShoulderDistance;
     if (DistanceDuration <= 0.0 || Level.TimeSeconds >= DistanceStart + DistanceDuration)
         return ShoulderPreset;
     Alpha = FClamp((Level.TimeSeconds - DistanceStart) / DistanceDuration, 0.0, 1.0);
     return DistanceFrom + (ShoulderPreset - DistanceFrom) * Alpha * Alpha * (3.0 - 2.0 * Alpha);
+}
+
+simulated function float CurrentShoulderSide()
+{
+    if (bManualShoulderSide)
+        return ManualShoulderSide;
+    return ShoulderSide;
 }
 
 simulated function bool UsesShoulderView()
@@ -302,7 +313,7 @@ simulated function bool GetLocalShotView(out int Pitch, out int Yaw, out float D
     Yaw = ShoulderViewRotation.Yaw & 65535;
     ViewTime = Level.TimeSeconds;
     Distance = CurrentShoulderDistance();
-    Side = ShoulderSide;
+    Side = CurrentShoulderSide();
     EyeOffset = ShoulderEyeOffset();
     return true;
 }
@@ -542,7 +553,7 @@ function ClientUpdatePosition()
 
 simulated function vector ShoulderLocation(rotator ViewRotation)
 {
-    return ClipShoulderCamera(ViewRotation, ShoulderEye(ShoulderEyeOffset()), CurrentShoulderDistance(), ShoulderSide);
+    return ClipShoulderCamera(ViewRotation, ShoulderEye(ShoulderEyeOffset()), CurrentShoulderDistance(), CurrentShoulderSide());
 }
 
 simulated function float ShoulderEyeOffset()
@@ -568,7 +579,7 @@ simulated function vector ShoulderEye(float EyeOffset)
 
 simulated function vector ShoulderClip(rotator ViewRotation, vector Eye)
 {
-    return ClipShoulderCamera(ViewRotation, Eye, CurrentShoulderDistance(), ShoulderSide);
+    return ClipShoulderCamera(ViewRotation, Eye, CurrentShoulderDistance(), CurrentShoulderSide());
 }
 
 simulated function vector ClipShoulderCamera(rotator ViewRotation, vector Eye, float CameraDistance, float CameraSide,
@@ -745,7 +756,7 @@ function CalcBehindView(out vector CameraLocation, out rotator CameraRotation, f
         ShoulderLastPivot = ShoulderEye(ShoulderEyeOffset());
         CameraRotation = ShoulderViewRotation;
         CameraLocation = ClipShoulderCamera(CameraRotation, ShoulderLastPivot, CurrentShoulderDistance(),
-            ShoulderSide, Level.TimeSeconds < CameraLogUntil && Viewport(Player) != None);
+            CurrentShoulderSide(), Level.TimeSeconds < CameraLogUntil && Viewport(Player) != None);
         return;
     }
     Super.CalcBehindView(CameraLocation, CameraRotation, Dist);
@@ -1085,7 +1096,7 @@ function UpdateRotation(float DeltaTime, float MaxPitch)
     {
         NextShoulderAimSample = Level.TimeSeconds + 0.05 * Level.TimeDilation;
         ServerSampleShoulderAim(ShoulderViewRotation.Pitch & 65535, ShoulderViewRotation.Yaw & 65535,
-            CurrentShoulderDistance(), ShoulderSide, Level.TimeSeconds, ShoulderEyeOffset());
+            CurrentShoulderDistance(), CurrentShoulderSide(), Level.TimeSeconds, ShoulderEyeOffset());
     }
 }
 
@@ -1234,29 +1245,26 @@ exec function TPSSetShoulderDistance(float Distance)
         ClientMessage("Enter a non-negative shoulder camera distance.");
         return;
     }
-    ShoulderDistance = FMin(Distance, 150.0);
+    ManualShoulderDistance = FMin(Distance, 150.0);
     bManualShoulderDistance = true;
-    default.ShoulderDistance = ShoulderDistance;
-    SaveConfig();
     if (bShoulderAim && UsesShoulderView())
         RefreshShoulderAim();
-    SVShoulderCamInfo();
+    TPSShoulderCamInfo();
 }
 
 exec function TPSSetShoulderSide(float Side)
 {
-    ShoulderSide = FClamp(Side, -50.0, 50.0);
-    default.ShoulderSide = ShoulderSide;
-    SaveConfig();
+    ManualShoulderSide = FClamp(Side, -50.0, 50.0);
+    bManualShoulderSide = true;
 
     if (bShoulderAim && UsesShoulderView())
         RefreshShoulderAim();
-    SVShoulderCamInfo();
+    TPSShoulderCamInfo();
 }
 
 exec function TPSShoulderCamInfo()
 {
-    ClientMessage("Shoulder camera: " $ CurrentShoulderDistance() @ ShoulderSide
+    ClientMessage("Shoulder camera: " $ CurrentShoulderDistance() @ CurrentShoulderSide()
         $ " (distance, side)");
 }
 

@@ -16,7 +16,7 @@ Third-Person Shooter is an Unreal Tournament 2004 mutator that adds an over-the-
 
 ## Install
 
-1. Extract `ThirdPersonShooter-1.1.zip` into your UT2004 installation. The `.u` and `.ucl` files should end up in the game's `System` directory.
+1. Extract `ThirdPersonShooter-1.0.zip` into your UT2004 installation. The `.u` and `.ucl` files should end up in the game's `System` directory.
 2. Start an Instant Action match and add **Third-Person Shooter** to the mutator list.
 3. Press **F4** during play to cycle the three camera distances. If F4 has been rebound, use the `ToggleBehindView` console command or bind it to a key.
 
@@ -26,6 +26,14 @@ Third-Person Shooter is an Unreal Tournament 2004 mutator that adds an over-the-
 | --- | --- | --- |
 | Allow 1st person view | Off | Includes first-person view in the F4 cycle. |
 | Show crosshair obstruction marker | Off | Draws a red no-entry icon over the crosshair when nearby cover obstructs the shot. |
+
+## Camera console commands
+
+- `TPSSetShoulderDistance 100` sets the camera distance in game units. Range 0–150.
+- `TPSSetShoulderSide 25` sets the horizontal offset in game units. Range −50 to 50. Negative values move the camera left, positive values move it right, and zero centers it.
+- `TPSShoulderCamInfo` shows the current distance and horizontal offset.
+
+These adjustments are temporary. Changing the camera preset with **F4** restores the preset distance and the normal shoulder offset.
 
 ## Dedicated server
 
@@ -37,7 +45,7 @@ UCC.exe server "DM-Rankin?game=XGame.xDeathMatch?Mutator=ThirdPersonShooter.TPS_
 
 Use the same release on client and server. Server settings are stored in `System/ThirdPersonShooter.ini` under `[ThirdPersonShooter.TPS_Mutator]`.
 
-If you customized your version 1.0 settings, copy their values from `[ThirdPersonShooter.SV_Mutator]` in `System/ShoulderView.ini` to the new section. Existing map URLs that still use `SV_Mutator` continue to load the legacy entry and its old settings.
+If you used a development build, you can copy its settings from `[ThirdPersonShooter.SV_Mutator]` in `System/ShoulderView.ini` to the new section. Map URLs that use `SV_Mutator` still load the legacy entry.
 
 ## Build from source
 
