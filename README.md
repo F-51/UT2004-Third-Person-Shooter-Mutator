@@ -7,6 +7,7 @@ Third-Person Shooter is an Unreal Tournament 2004 mutator that adds an over-the-
 ## Features
 
 - **Three camera distances.** Press **F4** with the stock `ToggleBehindView` binding to cycle the 50, 90 and 130 unit presets.
+- **Smooth camera height.** The shoulder camera smooths height changes when moving on stairs, crouching, and standing back up.
 - **Third-person weapon animations and effects.** The Minigun barrels spin, the Rocket Launcher barrel rotates as it reloads, and the Shield Gun shows its charge particles. Other weapon effects include third-person muzzle flashes and the Link Gun beam.
 - **Adjusted weapon grips.** Each weapon has its own positioning in the character's hands.
 - **Restored Link Gun color shader.** The weapon changes color when linking in team modes.
