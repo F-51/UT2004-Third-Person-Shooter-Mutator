@@ -1,7 +1,7 @@
 class SV_LinkAttachment extends LinkAttachment;
 
 #exec OBJ LOAD FILE=..\Textures\UT2004Weapons.utx
-#exec MESH MODELIMPORT MESH=LinkGunColor_3rd MODELFILE=..\ShoulderView\Assets\LinkGun\LinkGunColor_3rd.psk
+#exec MESH MODELIMPORT MESH=LinkGunColor_3rd MODELFILE=..\ThirdPersonShooter\Assets\LinkGun\LinkGunColor_3rd.psk
 #exec MESHMAP SCALE MESHMAP=LinkGunColor_3rd X=1.0022611 Y=0.9604708 Z=0.9956658
 #exec MESH ATTACHNAME MESH=LinkGunColor_3rd BONE="bone flashA" TAG=tip
 #exec MESH ATTACHNAME MESH=LinkGunColor_3rd BONE="Bone FlashB" TAG=tip2

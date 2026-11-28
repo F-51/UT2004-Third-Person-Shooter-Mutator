@@ -4,7 +4,7 @@ class SV_ClassicWeaponModels extends Object
 
 #exec OBJ LOAD FILE=..\Animations\Weapons.ukx
 #exec OBJ LOAD FILE=..\Textures\WeaponSkins.utx
-#exec MESH MODELIMPORT MESH=ClassicShockRifle_3rd MODELFILE=..\ShoulderView\Assets\ClassicShockRifle\ShockRifle_3rd.psk
+#exec MESH MODELIMPORT MESH=ClassicShockRifle_3rd MODELFILE=..\ThirdPersonShooter\Assets\ClassicShockRifle\ShockRifle_3rd.psk
 #exec MESHMAP SCALE MESHMAP=ClassicShockRifle_3rd X=1.0 Y=1.0 Z=1.0
 #exec MESH ORIGIN MESH=ClassicShockRifle_3rd X=0 Y=0 Z=0 PITCH=128
 #exec MESH ATTACHNAME MESH=ClassicShockRifle_3rd BONE=Bone_Flash TAG=tip X=9.56 Y=6.34 Z=-1.0

@@ -4,10 +4,10 @@ $system = Join-Path $gameRoot 'System'
 $assetTool = Join-Path $PSScriptRoot 'Assets/Xelus/package_xelus.py'
 $ucc = Join-Path $system 'UCC.exe'
 $packageName = 'ThirdPersonShooter'
-$sourceStage = Join-Path $gameRoot $packageName
 $package = Join-Path $system "$packageName.u"
-if (Test-Path -LiteralPath $sourceStage) {
-    throw "Source staging directory already exists: $sourceStage"
+if ((Split-Path -Leaf $PSScriptRoot) -ne $packageName -or
+    !(Test-Path -LiteralPath (Join-Path $PSScriptRoot 'Classes') -PathType Container)) {
+    throw "Run this script from the game's $packageName source folder."
 }
 $tag = [Guid]::NewGuid().ToString('N')
 $backup = "$package.$tag"
@@ -28,12 +28,8 @@ $settings = foreach ($line in $settings) {
 Set-Content -LiteralPath $ini -Value $settings -Encoding Default
 
 $assetsStaged = $false
-$sourceStaged = $false
 Push-Location $system
 try {
-    New-Item -ItemType Directory -Path $sourceStage | Out-Null
-    $sourceStaged = $true
-    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Classes') -Destination $sourceStage -Recurse
     & python $assetTool stage $gameRoot $packageName
     if ($LASTEXITCODE -ne 0) { throw 'XELUS asset staging failed.' }
     $assetsStaged = $true
@@ -62,11 +58,5 @@ try {
 } finally {
     if ($assetsStaged) { & python $assetTool clean $gameRoot $packageName }
     Pop-Location
-    if ($sourceStaged) {
-        $resolvedStage = (Resolve-Path -LiteralPath $sourceStage).Path
-        if ($resolvedStage -eq $sourceStage -and (Split-Path -Parent $resolvedStage) -eq $gameRoot) {
-            Remove-Item -LiteralPath $resolvedStage -Recurse -Force
-        }
-    }
     Remove-Item -LiteralPath $ini -ErrorAction SilentlyContinue
 }

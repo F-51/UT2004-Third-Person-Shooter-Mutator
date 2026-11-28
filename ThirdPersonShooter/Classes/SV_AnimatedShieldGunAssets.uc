@@ -1,8 +1,8 @@
 class SV_AnimatedShieldGunAssets extends Object abstract;
 
 #exec OBJ LOAD FILE=..\Textures\WeaponSkins.utx
-#exec MESH MODELIMPORT MESH=AnimatedShieldGun_3rd MODELFILE=..\ShoulderView\Assets\AnimatedShieldGun\ShieldGun_1st.psk
-#exec ANIM IMPORT ANIM=AnimatedShieldGun_3rd_Anims ANIMFILE=..\ShoulderView\Assets\AnimatedShieldGun\ShieldGunGrip.psa COMPRESS=0
+#exec MESH MODELIMPORT MESH=AnimatedShieldGun_3rd MODELFILE=..\ThirdPersonShooter\Assets\AnimatedShieldGun\ShieldGun_1st.psk
+#exec ANIM IMPORT ANIM=AnimatedShieldGun_3rd_Anims ANIMFILE=..\ThirdPersonShooter\Assets\AnimatedShieldGun\ShieldGunGrip.psa COMPRESS=0
 #exec ANIM DIGEST ANIM=AnimatedShieldGun_3rd_Anims USERAWINFO
 #exec MESH DEFAULTANIM MESH=AnimatedShieldGun_3rd ANIM=AnimatedShieldGun_3rd_Anims
 

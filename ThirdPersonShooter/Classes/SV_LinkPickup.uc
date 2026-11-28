@@ -1,7 +1,7 @@
 class SV_LinkPickup extends LinkGunPickup;
 
 #exec OBJ LOAD FILE=..\Textures\UT2004Weapons.utx
-#exec STATICMESH IMPORT NAME=LinkGunColorPickup FILE=..\ShoulderView\Assets\LinkGun\LinkGunColorPickup.ase COLLISION=0
+#exec STATICMESH IMPORT NAME=LinkGunColorPickup FILE=..\ThirdPersonShooter\Assets\LinkGun\LinkGunColorPickup.ase COLLISION=0
 
 defaultproperties
 {

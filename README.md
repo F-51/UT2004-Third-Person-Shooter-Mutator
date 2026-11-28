@@ -49,10 +49,10 @@ If you used a development build, you can copy its settings from `[ThirdPersonSho
 
 ## Build from source
 
-Copy the repository's `ShoulderView` folder into a UT2004 installation. With Python 3 and the original **Fixed UT2004 Weapons v1.0** packages available, run this from the game directory with the game and server closed.
+Copy the repository's `ThirdPersonShooter` folder into a UT2004 installation. With Python 3 and the original **Fixed UT2004 Weapons v1.0** packages available, run this from the game directory with the game and server closed.
 
 ```powershell
-.\ShoulderView\build.ps1
+.\ThirdPersonShooter\build.ps1
 ```
 
 The script uses the installed `System/UCC.exe`. It reads the original Xelus packages from the game directories or the extracted Fixed UT2004 Weapons directory alongside them.
