@@ -20,12 +20,6 @@ Third-Person Shooter is an Unreal Tournament 2004 mutator that adds an over-the-
 2. Start an Instant Action match and add **Third-Person Shooter** to the mutator list.
 3. Press **F4** during play to cycle the three camera distances. If F4 has been rebound, use the `ToggleBehindView` console command or bind it to a key.
 
-You can also launch a local match from the `System` directory.
-
-```bat
-UT2004.exe "DM-Rankin?game=XGame.xDeathMatch?Mutator=ThirdPersonShooter.SV_Mutator"
-```
-
 ## Mutator settings
 
 | Setting | Default | Effect |
