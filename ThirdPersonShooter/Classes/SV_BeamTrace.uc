@@ -63,7 +63,8 @@ static function bool FromShoulderCamera(InstantFire Fire, out vector Start, out 
     return true;
 }
 
-static function vector VisualBeamStart(InstantFire Fire, vector Start, rotator Direction, vector HitLocation)
+static function vector VisualBeamStart(InstantFire Fire, vector Start, rotator Direction, vector HitLocation,
+    optional bool bAllowLowMuzzle)
 {
     local SV_Player PC;
     local Pawn Shooter;
@@ -75,6 +76,12 @@ static function vector VisualBeamStart(InstantFire Fire, vector Start, rotator D
     if (!PC.HiddenShoulderMuzzle(Shooter, Muzzle))
     {
         Attachment = xWeaponAttachment(Fire.Weapon.ThirdPersonActor);
+        if ((Attachment == None || Attachment.Base != Shooter) && xPawn(Shooter) != None)
+        {
+            Attachment = xPawn(Shooter).WeaponAttachment;
+            if (Attachment != None && !ClassIsChildOf(Attachment.Class, Fire.Weapon.AttachmentClass))
+                Attachment = None;
+        }
         if (Attachment == None || Attachment.Base != Shooter || Attachment.Mesh == None)
             return Start;
         Attachment.BoneRefresh();
@@ -84,7 +91,7 @@ static function vector VisualBeamStart(InstantFire Fire, vector Start, rotator D
     }
 
     Forward = vector(Direction);
-    if (Muzzle.Z < Start.Z - 12.0 || VSize(Muzzle - Start) > 110.0
+    if ((!bAllowLowMuzzle && Muzzle.Z < Start.Z - 12.0) || VSize(Muzzle - Start) > 110.0
         || ((HitLocation - Muzzle) dot Forward) <= 2.0
         || !Fire.Weapon.FastTrace(Muzzle, Start)
         || !Fire.Weapon.FastTrace(HitLocation - 2.0 * Forward, Muzzle))

@@ -13,7 +13,8 @@ function DoTrace(vector Start, rotator Direction)
         End = Start + TraceRange * vector(Direction);
         if (Weapon.Trace(Hit, HitNormal, End, Start, true) == None)
             Hit = End;
-        ShotMuzzle = class'SV_BeamTrace'.static.VisualBeamStart(self, Start, Direction, Hit);
+        // The Lightning Gun grip can put the muzzle well below eye level on some meshes.
+        ShotMuzzle = class'SV_BeamTrace'.static.VisualBeamStart(self, Start, Direction, Hit, true);
     }
     Super.DoTrace(Start, Direction);
     bUseShotMuzzle = false;
