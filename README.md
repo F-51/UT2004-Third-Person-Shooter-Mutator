@@ -60,4 +60,4 @@ The script uses the installed `System/UCC.exe`. It reads the original Xelus pack
 ## Credits
 
 - Epic Games and Digital Extremes for Unreal Tournament 2004.
-- Xelus327 for the third-person Lightning Gun mesh and pickup from **Fixed UT2004 Weapons v1.0**. The compiled package embeds the selected assets, so a separate installation of Fixed UT2004 Weapons is unnecessary for players.
+- Xelus327 for the third-person Lightning Gun mesh and pickup. The compiled package embeds these assets. [Fixed Vanilla Weapons v1.0 on Nexus Mods](https://www.nexusmods.com/unrealtournament2004/mods/2453)
