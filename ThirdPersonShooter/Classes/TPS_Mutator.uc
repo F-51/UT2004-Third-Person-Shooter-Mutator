@@ -211,7 +211,7 @@ function class<WeaponFire> ShoulderFireMode(class<WeaponFire> Original)
 defaultproperties
 {
     FriendlyName="Third-Person Shooter"
-    Description="adds an over-the-shoulder camera, aligns shots with its crosshair, and improves the weapon models and animations you see in your character's hands."
+    Description="Adds an over-the-shoulder camera, aligns shots with its crosshair, and improves the weapon models and animations you see in your character's hands."
     GroupName="ThirdPersonShooter"
     AllowFirstPersonText="Allow 1st person view"
     AllowFirstPersonDescription="Allow players to switch to first-person view while controlling their character."
