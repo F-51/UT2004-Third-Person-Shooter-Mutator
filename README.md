@@ -2,7 +2,16 @@
 
 Third-Person Shooter is an Unreal Tournament 2004 mutator that adds an over-the-shoulder camera, aligns shots with its crosshair, and improves the weapon models and animations you see in your character's hands.
 
-![Over-the-shoulder gameplay in UT2004](Preview/TPS_1.png)
+<table>
+  <tr>
+    <td width="50%"><img src="Preview/TPS_1.png" alt="Third-Person Shooter gameplay, screenshot 1"></td>
+    <td width="50%"><img src="Preview/TPS_2.png" alt="Third-Person Shooter gameplay, screenshot 2"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="Preview/TPS_3.png" alt="Third-Person Shooter gameplay, screenshot 3"></td>
+    <td width="50%"><img src="Preview/TPS_4.png" alt="Third-Person Shooter gameplay, screenshot 4"></td>
+  </tr>
+</table>
 
 ## Features
 
