@@ -22,6 +22,16 @@ static function bool Prepare(ProjectileFire Fire, out vector Start, out rotator 
     if (PC == None || !PC.GetProjectileCamera(Camera, CameraAim))
         return false;
 
+    Along = vector(CameraAim);
+    if (Along.Z <= -0.95 && (AssaultGrenade(Fire) != None || ONSGrenadeFire(Fire) != None))
+    {
+        // Near straight down, keep the normal spawn point and give the floor a vertical impact.
+        Direction = CameraAim;
+        Direction.Pitch = 49152;
+        Direction.Roll = 0;
+        return false;
+    }
+
     Eye = Fire.Instigator.Location + Fire.Instigator.EyePosition();
     if (bPreview)
         GetAxes(PreviewEyeAim, X, Y, Z);
@@ -35,7 +45,6 @@ static function bool Prepare(ProjectileFire Fire, out vector Start, out rotator 
         && Fire.Load >= 2 && Fire.Weapon.WeaponCentered())
         Center += Z * Fire.ProjSpawnOffset.Z;
 
-    Along = vector(CameraAim);
     Projected = Camera + Along * ((Center - Camera) dot Along);
     if (!bPreview)
     {
