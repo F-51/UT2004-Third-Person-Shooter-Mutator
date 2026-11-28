@@ -17,18 +17,18 @@ static function bool Prepare(ProjectileFire Fire, out vector Start, out rotator 
     local Actor Target;
     local vector Eye, Camera, Along, Center, Projected, AdjustedStart, Hit, NormalHit, Point, X, Y, Z;
     local rotator CameraAim, OriginalAim, ShotAim;
+    local bool bGrenade;
 
     PC = SV_Player(Fire.Instigator.Controller);
     if (PC == None || !PC.GetProjectileCamera(Camera, CameraAim))
         return false;
 
-    if (AssaultGrenade(Fire) != None || ONSGrenadeFire(Fire) != None)
+    bGrenade = AssaultGrenade(Fire) != None || ONSGrenadeFire(Fire) != None;
+    if (bGrenade)
     {
-        // Keep the muzzle offset, but never steer a grenade sideways to meet the camera ray.
-        Start = GrenadeMuzzleStart(Fire, PC, Start);
+        // If a nearby surface prevents the offset, keep the launch direction parallel to the view.
         Direction = CameraAim;
         Direction.Roll = 0;
-        return false;
     }
 
     Along = vector(CameraAim);
@@ -55,7 +55,7 @@ static function bool Prepare(ProjectileFire Fire, out vector Start, out rotator 
             OriginalAim = PC.ShoulderAimForShot(Center);
             Start = class'SV_BeamTrace'.static.SafeShotStart(Fire.Instigator, Start, Point, CameraAim);
             ShotAim = class'SV_BeamTrace'.static.AimAtTarget(Start, Point, CameraAim, Target);
-            if (Fire.ProjPerFire == 1 && Fire.Load <= 1.0 && Fire.Spread == 0.0)
+            if (bGrenade || (Fire.ProjPerFire == 1 && Fire.Load <= 1.0 && Fire.Spread == 0.0))
                 Direction = ShotAim;
             else
                 Direction = rotator((vector(Direction) << OriginalAim) >> ShotAim);
@@ -76,14 +76,14 @@ static function bool Prepare(ProjectileFire Fire, out vector Start, out rotator 
     }
 
     // Preserve each projectile's yaw/pitch relative to the original spread axis.
-    OriginalAim = PC.ShoulderAimForShot(Center);
-    if (Fire.ProjPerFire == 1 && Fire.Load <= 1.0 && Fire.Spread == 0.0)
+    if (bGrenade || (Fire.ProjPerFire == 1 && Fire.Load <= 1.0 && Fire.Spread == 0.0))
     {
         AdjustedStart = Projected;
         ShotAim = CameraAim;
     }
     else
     {
+        OriginalAim = PC.ShoulderAimForShot(Center);
         AdjustedStart = Projected + ((Start - Center) << OriginalAim >> CameraAim);
         ShotAim = rotator((vector(Direction) << OriginalAim) >> CameraAim);
     }
@@ -96,32 +96,6 @@ static function bool Prepare(ProjectileFire Fire, out vector Start, out rotator 
     Start = AdjustedStart;
     Direction = ShotAim;
     return true;
-}
-
-static function vector GrenadeMuzzleStart(ProjectileFire Fire, SV_Player PC, vector StockStart)
-{
-    local Pawn Shooter;
-    local xWeaponAttachment Attachment;
-    local vector Eye, Tip, Hit, HitNormal;
-
-    Shooter = Fire.Instigator;
-    if (!PC.HiddenShoulderMuzzle(Shooter, Tip))
-    {
-        Attachment = xWeaponAttachment(Fire.Weapon.ThirdPersonActor);
-        if (Attachment == None || Attachment.Base != Shooter || Attachment.Mesh == None)
-            return StockStart;
-
-        Attachment.BoneRefresh();
-        Tip = Attachment.GetTipLocation();
-        if (VSize(Tip - Attachment.Location) <= 1.0)
-            return StockStart;
-    }
-
-    Eye = Shooter.Location + Shooter.EyePosition();
-    if (Tip.Z < StockStart.Z - 12.0 || VSize(Tip - StockStart) > 80.0
-        || Shooter.Trace(Hit, HitNormal, Tip, Eye, true, vect(2,2,2)) != None)
-        return StockStart;
-    return Tip;
 }
 
 static function Show(ProjectileFire Fire, Projectile Shot, vector Muzzle)
