@@ -4,6 +4,17 @@ Third-Person Shooter is a standalone Unreal Tournament 2004 mutator that adds an
 
 ![Over-the-shoulder gameplay in UT2004](Preview/TPS_1.png)
 
+## Features
+
+- **Three camera distances.** Press **F4** with the stock `ToggleBehindView` binding to cycle the 50, 90 and 130 unit presets. The camera blends between distances and smooths crouching, stairs and landing corrections. The local character and Shield Gun dome share the stair offset.
+- **Third-person weapon animations and effects.** The Minigun barrels spin, the Rocket Launcher barrel rotates as it reloads, and the Shield Gun shows its charge particles. Other weapon effects include third-person muzzle flashes and the Link Gun beam.
+- **Adjusted weapon grips.** Each weapon has its own positioning in the character's hands.
+- **Restored Link Gun color shader.** The weapon changes color when linking in team modes.
+- **Classic Model support.** The Shock Rifle, Link Gun and Assault Rifle use the classic model on your own character when enabled in the weapon settings. Other players appear with the standard models on your screen.
+- **Crosshair convergence, including at close range.** Shots aim toward the shoulder crosshair while respecting nearby cover. The optional obstruction marker warns when cover blocks a shot.
+- **Projectile effects.** Projectiles blend from the muzzle to their flight path, with smoke delayed until the blend ends. Grenades from the Onslaught Grenade Launcher visually attach to the struck character's skeleton.
+- **Multiplayer details.** Dropped weapons synchronize their resting positions, including on moving platforms. Includes an updated third-person Lightning Gun model and pickup credited below.
+
 ## Install
 
 1. Extract `ThirdPersonShooter-v0.1.0.zip` into your UT2004 installation. The `.u` and `.ucl` files should end up in the game's `System` directory.
@@ -22,8 +33,6 @@ UT2004.exe "DM-Rankin?game=XGame.xDeathMatch?Mutator=ThirdPersonShooter.SV_Mutat
 | --- | --- | --- |
 | Allow 1st person view | Off | Includes first-person view in the F4 cycle. |
 | Show crosshair obstruction marker | Off | Draws a red no-entry icon over the crosshair when nearby cover obstructs the shot. |
-
-The shoulder camera smooths crouching, stairs and small upward corrections on landing. The local character and Shield Gun dome share the stair offset. Grenades from the Onslaught Grenade Launcher visually attach to the struck character's skeleton.
 
 ## Dedicated server
 
